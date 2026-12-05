@@ -16,14 +16,13 @@ CHROMA is a compact RGB LED matrix keychain built around an ESP32-C3 development
 - [x] Provisional wiring notes and wiring diagram
 - [x] Beginner build tutorial and submission checklist
 - [ ] Verify all hardware dimensions and connector pinouts
-- [ ] Finalize and review safe battery charging and 5V power architecture
-- [ ] Verify 3.3V-to-5V data interface for WS2812B
+- [ ] Finalize and review safe battery charging and 5 V power architecture
+- [ ] Verify 3.3 V-to-5 V data interface for WS2812B
 - [ ] Compile and test firmware on the physical board and matrix
 - [ ] Export and upload individual STL files
-- [ ] Export native/acceptable STEP files for every modeled part
-- [ ] Add CAD assembly and exploded-view images
-- [ ] Capture real assembly/product photos and a demo video
-- [ ] Complete the maker's own project journal and design rationale
+- [ ] Export and upload STEP files for every modeled mechanical part
+- [ ] Add CAD assembly and exploded-view screenshots (**the project owner will add these**)
+- [ ] Physical assembly, electrical validation, product photos and demo video (**planned after funding and parts are available**)
 
 ## Build tutorial
 
@@ -42,6 +41,8 @@ The firmware uses provisional pin assignments and conservative software brightne
 ## Repository contents
 
 - `cad/chroma_enclosure_refined.scad`: editable parametric enclosure source
+- `cad/STEP_EXPORT_STATUS.md`: honest status of pending STEP exports
+- `cad/step/README.md`: expected part exports and verification notes
 - `firmware/CHROMA.ino`: ESP32-C3 starter firmware
 - `firmware/web_ui.h`: embedded browser-based 8×8 editor
 - `hardware/wiring-notes.md`: provisional wiring and power notes
@@ -51,11 +52,15 @@ The firmware uses provisional pin assignments and conservative software brightne
 - `docs/submission-checklist.md` and `docs/submission-status.md`: submission tracking
 - `docs/design-journal-template.md`: template for the maker's own dated notes
 
-**Not currently included:** individual STL exports, STEP part files, native assembly project, CAD screenshots, PCB design files, real build photos or a demo video. There is no custom PCB; PCB source and Gerbers are not applicable unless a PCB is designed later.
+**Not yet included:** individual STL exports, STEP part files, native assembly project, CAD screenshots, PCB design files, real build photos or a demo video. There is no custom PCB; PCB source and Gerbers are not applicable unless a PCB is designed later.
 
-## CAD limitations
+## CAD status
 
-The OpenSCAD source includes estimated and measured-to-be-confirmed dimensions. Parameters marked `[MEASURE]` must be checked against the actual purchased modules before printing. The repository does not currently contain individual STL or STEP exports. OpenSCAD is the editable parametric source; follow the build tutorial to inspect and export parts after verifying dimensions.
+The OpenSCAD source includes estimated and measured-to-be-confirmed dimensions. Parameters marked `[MEASURE]` must be checked against the actual purchased modules before printing. OpenSCAD does not directly export STEP; see [the STEP export status](cad/STEP_EXPORT_STATUS.md). The CAD screenshots will be added by the project owner.
+
+## Physical testing and demo plan
+
+Physical assembly, electrical validation, real product photos and the demo video are planned for **after funding is received and the required parts are available**. This repository will be updated with actual measurements, test results and genuine media at that time. Until then, the project remains design-stage and no physical test or demo is claimed.
 
 ## Electronics and power safety
 
@@ -73,4 +78,4 @@ AI tools were used as helpers for planning, documentation scaffolding, starter f
 
 ## Submission status
 
-This is a **design-stage submission package**, not a verified physical build. Physical assembly, electrical validation, firmware testing, CAD exports, product photography and a demo video remain outstanding. The known priced BOM subtotal is **BDT 2,394 (USD 19.14)**, using 1 USD = 125.08 BDT as a dated reference rate. It includes the listed priced items and user-confirmed matrix price; optional/unpriced items are excluded.
+This is a **design-stage submission package**, not a verified physical build. CAD screenshots will be added by the project owner. STEP exports, physical assembly, electrical validation, firmware testing, product photography and the demo video remain outstanding; physical work is planned after funding and parts are available. The known priced BOM subtotal is **BDT 2,394 (USD 19.14)**, using 1 USD = 125.08 BDT as a dated reference rate. It includes the listed priced items and user-confirmed matrix price; optional/unpriced items are excluded.
