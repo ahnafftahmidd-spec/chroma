@@ -41,6 +41,19 @@ The editable OpenSCAD source is included. Individual STL and STEP exports, a nat
 
 Physical assembly, electrical validation, product photos and a demo video are planned after funding is received and the required parts are available. The repository will be updated with actual measurements, test results and media after those stages are completed. No physical testing or working-device demonstration is claimed at this stage.
 
+
+## Exporting individual CAD parts
+
+The six enclosure components have separate export modes. With OpenSCAD installed and available on PATH, run this from the repository root:
+
+```bash
+python cad/export_parts.py
+```
+
+This creates six mesh exports in `cad/stl/`: body, cover, tray, diffuser, retainer and button. The script uses the SCAD source's existing print orientations and sets a 96-segment curve resolution.
+
+To make STEP files from those meshes, open `cad/convert_stl_to_step.FCMacro` in FreeCAD and execute the macro. It attempts to create one faceted STEP solid per STL in `cad/step/`. STL-derived STEP geometry is faceted and is not a native editable parametric model. Inspect the exports in FreeCAD before treating them as manufacturing-ready. The source includes placeholder dimensions tagged `[MEASURE]`, so confirm actual component measurements before printing.
+
 ## Electronics and power safety
 
 A 64-pixel WS2812B matrix can draw substantial current at high brightness. Do not power the matrix through a small breadboard power rail or assume the listed MT3608 module can supply the required load. The proposed battery, charger/protection and boost-converter combination has not been validated as a complete power system. Battery protection, connector polarity, discharge capability, charger compatibility, power-path behaviour and regulator continuous rating must be verified before battery connection or charging. Use an appropriately rated supply path, common ground and a suitable logic-level interface. Have the complete power design reviewed by an experienced electronics mentor before powering the prototype.
