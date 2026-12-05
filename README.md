@@ -1,61 +1,74 @@
 # CHROMA
 
-**A wireless, programmable 8x8 RGB LED keychain display.**
+**Wireless 8×8 RGB pixel keychain | ESP32-C3 + WS2812B**
 
-A small display that can attach to keys or a bag. A user connects from a phone, draws a design on a 64-cell grid, chooses colours and sends it wirelessly. The device is intended to keep showing the last saved design until changed.
+> Design-stage project. Firmware and wiring are prototypes and have not been verified on physical hardware. CAD dimensions must be checked against purchased modules before printing.
 
-## Design overview
-- Controller: ESP32-C3 DevKitM-1 dual USB-C variant.
-- Display: 8x8 WS2812B addressable RGB LED matrix (64 pixels).
-- Interface: mobile-friendly browser editor over Wi-Fi.
-- Power concept: 3.7V LiPo with a verified regulated supply and compatible charging/protection arrangement.
-- Enclosure: parametric OpenSCAD design, intended for 3D printing.
+## Project overview
 
-## Intended use
-1. Power the device using the finalized, verified power system.
-2. Connect a phone to its Wi-Fi access point.
-3. Open the local editor in a browser.
-4. Draw on the 8x8 grid, choose colours or load a preset.
-5. Send the design; firmware is intended to store it in non-volatile memory.
+CHROMA is a compact RGB LED matrix keychain built around an ESP32-C3 development board and a 64-pixel WS2812B 8×8 matrix. A phone connects directly to the device over Wi-Fi and opens a browser-based editor with 64 editable cells, colour selection and preset pixel-art examples. The ESP32 is intended to store the last uploaded design in flash.
 
-## Status
-This is a design submission in progress, not a completed or tested build. Verify hardware selection, dimensions, connectors, power design, firmware and CAD fit before building.
+## Current status
 
-## Current decisions
-- ESP32-C3 DevKitM-1 dual USB-C selected.
-- 8x8 WS2812B matrix selected as the display concept.
-- Solderless breadboard prototyping is a project constraint.
-- A 3.7V 1200mAh LiPo is in the shopping cart; verify its dimensions, connector, polarity and protection.
+- [x] Parametric OpenSCAD enclosure source (original and refined)
+- [x] Individual STL mesh exports from the design package
+- [x] Uploaded refined combined STL mesh
+- [x] Eight faceted STEP exports generated from the uploaded STL's eight disconnected mesh components (see limitations below)
+- [x] Starter Wi-Fi editor and firmware source included in the submission archive
+- [x] BOM includes BDT and USD prices for priced cart items
+- [x] CAD assembly and exploded-view screenshots
+- [ ] Verify all hardware dimensions and connector pinouts
+- [ ] Finalize safe battery charging and 5V power architecture
+- [ ] Verify 3.3V-to-5V data interface for WS2812B
+- [ ] Test firmware on the physical board and matrix
+- [ ] Capture real assembly/product photos and a demo video
+- [ ] Complete the maker's own project journal and design rationale
 
-## CAD source and visual references
+## Intended operation
 
-- [Refined parametric OpenSCAD enclosure](cad/chroma_enclosure_refined.scad)
-- [Provisional wiring architecture diagram](media/wiring-diagram.svg)
-- The latest uploaded CAD screenshots show the assembled housing, front display window, USB/button openings and exploded component stack. The screenshot files themselves are not yet committed as repository assets.
+1. Power CHROMA using a verified battery and power circuit.
+2. Connect a phone to the `CHROMA-SETUP` Wi-Fi access point.
+3. Open `http://192.168.4.1` in a browser.
+4. Draw on the 8×8 grid, choose colours or load an example.
+5. Send and save the design to device flash.
 
-The refined CAD source keeps hardware dimensions marked for measurement as parameters. The model is not a verified fit until the actual matrix, controller, battery and power modules are measured.
+The firmware uses provisional pin assignments and conservative software brightness. It is starter code, not a tested electrical design.
 
-## Open engineering tasks
-- Verify board, matrix and battery dimensions and connector pinouts.
-- Finalize a safe charging and power-path arrangement.
-- Select a 5V regulator with verified continuous-current rating.
-- Select a fully assembled logic-level interface suitable for WS2812B data.
-- Ensure the selected modules and connectors require no soldering.
-- Test firmware on the actual controller and matrix.
-- Fit-check and revise the enclosure.
-- Export STEP files for every modeled mechanical part.
-- Add real screenshots, measurements and the maker's own journal.
+## Repository contents
 
-## Electronics / PCB status
-The concept currently uses off-the-shelf modules and breadboard prototyping. No custom PCB has been designed yet, so there are no KiCad project files or Gerbers at this stage.
+The full source-and-asset bundle is provided as [CHROMA submission archive](https://github.com/ahnafftahmidd-spec/chroma) when published; the local ZIP linked in the project handoff contains the full 26-file package, including binary CAD assets and STEP files.
 
-## Power and safety
-A 64-pixel WS2812B matrix can draw significant current at high brightness. Do not power it through small breadboard rails or assume an MT3608 module can supply the required load. Verify battery protection, connector polarity, discharge rating, charger compatibility and regulator continuous-current rating. Use a suitable data-level interface and common ground. Keep brightness limited during initial tests and disconnect power before changing wiring.
+Key files:
+- `cad/chroma_enclosure.scad` and `cad/chroma_enclosure_refined.scad`: editable parametric CAD
+- `cad/*.stl`: printable mesh exports
+- `cad/step/component_01.step` through `component_08.step`: faceted STEP component exports
+- `firmware/CHROMA.ino`, `firmware/web_ui.h`, `firmware/web_ui_preview.html`: starter firmware and browser editor
+- `hardware/wiring-notes.md`: provisional wiring notes
+- `BOM.csv`: cart BOM with BDT/USD conversions
+- `media/`: CAD screenshots and wiring diagram
 
-## Maker-written sections
-The maker must write their own motivation and design rationale, and record real dated decisions, iterations, failures and learning in docs/design-journal-template.md. Do not invent personal experiences.
+## CAD and STEP limitations
 
-## AI assistance
-AI tools were used as helpers for planning, documentation scaffolding, starter-code assistance and CAD/code review. The maker must review, understand, modify and test deliverables and disclose AI assistance in the submission form.
+The uploaded refined STL was inspected as a watertight mesh with eight disconnected components. Each disconnected component was exported to a separate STEP file. These STEP files are **faceted conversions from STL**, not native feature-based CAD solids; their surfaces are made from planar triangles and are less suitable for feature editing. The component files are numbered because the STL does not identify the components semantically. Use the OpenSCAD source for parametric editing and inspect scale, orientation and geometry in CAD before manufacturing.
 
-**Submission type: Design submission in progress.** Do not claim the device has been physically built or tested until assembled and demonstrated.
+## Electronics and PCB status
+
+CHROMA uses off-the-shelf modules and solderless breadboard prototyping. It does not currently have a custom PCB, so KiCad source and Gerbers are not applicable at this stage. Wiring notes are provisional and must be checked against the exact module pinouts and final power design.
+
+## Power and safety notes
+
+A 64-pixel WS2812B matrix can draw substantial current at high brightness. Do not power the matrix through a small breadboard power rail or assume the listed MT3608 module can supply the required load. Verify battery dimensions, connector polarity, protection, discharge capability, charger compatibility and boost-converter continuous rating. Use an appropriately rated 5V supply path, common ground and a suitable logic-level interface. Keep brightness limited during testing and disconnect power before changing wiring.
+
+## Maker-written sections required
+
+**Why I made it:** The maker must write their own motivation and project rationale.
+
+**Design decisions and iterations:** Add dated notes explaining actual decisions, changes, failed attempts and lessons learned. Do not submit invented experiences or generic AI-written personal statements.
+
+## AI assistance disclosure
+
+AI tools were used as helpers for planning, documentation scaffolding, starter firmware/web-editor code and CAD/code review. The maker must review, understand, modify, test and disclose AI use according to the program's rules.
+
+## Submission status
+
+This is a **design-stage submission package**, not a verified physical build. Physical assembly, electrical validation, firmware testing, product photography and a demo video remain outstanding. No custom PCB exists. The USD conversion in the BOM uses 1 USD = 125.08 BDT as a dated reference rate; the known priced cart subtotal is BDT 1,501 (USD 12.00), excluding unpriced required items.
