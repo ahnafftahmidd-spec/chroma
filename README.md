@@ -27,6 +27,14 @@ This is a design submission in progress, not a completed or tested build. Verify
 - Solderless breadboard prototyping is a project constraint.
 - A 3.7V 1200mAh LiPo is in the shopping cart; verify its dimensions, connector, polarity and protection.
 
+## CAD source and visual references
+
+- [Refined parametric OpenSCAD enclosure](cad/chroma_enclosure_refined.scad)
+- [Provisional wiring architecture diagram](media/wiring-diagram.svg)
+- The latest uploaded CAD screenshots show the assembled housing, front display window, USB/button openings and exploded component stack. The screenshot files themselves are not yet committed as repository assets.
+
+The refined CAD source keeps hardware dimensions marked for measurement as parameters. The model is not a verified fit until the actual matrix, controller, battery and power modules are measured.
+
 ## Open engineering tasks
 - Verify board, matrix and battery dimensions and connector pinouts.
 - Finalize a safe charging and power-path arrangement.
