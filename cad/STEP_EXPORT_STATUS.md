@@ -1,7 +1,7 @@
 # STEP export status
 
-The native mechanical source should be maintained in OpenSCAD. STL files are mesh exports for printing and do not satisfy a STEP-file requirement.
+The uploaded `chroma_enclosure_refined.stl` was inspected as a watertight triangle mesh containing 8 disconnected components. Individual STEP files were generated for each disconnected component in this folder (`component_01.step` through `component_08.step`).
 
-STEP exports are pending. Export each modeled solid separately through a CAD-kernel workflow, then inspect the resulting STEP files for valid solids and correct dimensions. Do not rename STL files to .step.
+These are **faceted STEP conversions** of the STL mesh, not native parametric solids. Their surfaces are planar triangles, so they are less suitable for feature editing than STEP exported directly from the original solid CAD model. The component names are numbered because the supplied combined STL does not provide reliable semantic names for its disconnected pieces.
 
-Before final export, verify all estimated dimensions against the actual hardware and update the source.
+The original and refined OpenSCAD sources remain the editable parametric sources. Verify scale, orientation, units and geometry in your target CAD application before manufacturing.
