@@ -1,0 +1,67 @@
+# FreeCAD macro: convert the six Chroma STL exports into faceted STEP solids.
+# Run this macro after cad/export_parts.py has generated cad/stl/*.stl.
+# Open it in FreeCAD using Macro -> Macros -> Execute.
+
+import os
+import FreeCAD as App
+import Mesh
+import Part
+
+try:
+    macro_path = __file__
+except NameError:
+    macro_path = App.getUserAppDataDir()
+
+cad_dir = os.path.dirname(os.path.abspath(macro_path))
+repo_root = os.path.dirname(cad_dir)
+stl_dir = os.path.join(cad_dir, "stl")
+step_dir = os.path.join(cad_dir, "step")
+os.makedirs(step_dir, exist_ok=True)
+
+parts = ("body", "cover", "tray", "diffuser", "retainer", "button")
+failed = []
+
+for part_name in parts:
+    stl_path = os.path.join(stl_dir, "chroma_" + part_name + ".stl")
+    step_path = os.path.join(step_dir, "chroma_" + part_name + ".step")
+
+    if not os.path.isfile(stl_path):
+        failed.append(part_name + " (missing STL)")
+        continue
+
+    doc = App.newDocument("Chroma_" + part_name)
+    mesh_obj = doc.addObject("Mesh::Feature", "ImportedMesh")
+    mesh_obj.Mesh = Mesh.Mesh(stl_path)
+    doc.recompute()
+
+    shape = Part.Shape()
+    shape.makeShapeFromMesh(mesh_obj.Mesh.Topology, 0.05)
+    if shape.isNull() or len(shape.Faces) == 0:
+        failed.append(part_name + " (mesh conversion failed)")
+        App.closeDocument(doc.Name)
+        continue
+
+    solid = Part.makeSolid(Part.makeShell(shape.Faces))
+    if solid.isNull() or not solid.isValid():
+        failed.append(part_name + " (could not create valid solid)")
+        App.closeDocument(doc.Name)
+        continue
+
+    part_obj = doc.addObject("Part::Feature", "Chroma_" + part_name)
+    part_obj.Shape = solid
+    doc.recompute()
+
+    Part.export([part_obj], step_path)
+    App.closeDocument(doc.Name)
+
+    if os.path.isfile(step_path) and os.path.getsize(step_path) > 0:
+        print("Exported " + step_path)
+    else:
+        failed.append(part_name + " (STEP export failed)")
+
+if failed:
+    App.Console.PrintError("Chroma STEP conversion issues: " + ", ".join(failed) + "\n")
+else:
+    App.Console.PrintMessage("All six Chroma STEP files exported to cad/step/.\n")
+
+App.Console.PrintMessage("These STEP files contain faceted mesh-derived geometry, not editable parametric features. Inspect them before submission.\n")
