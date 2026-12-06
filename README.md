@@ -50,7 +50,7 @@ The six enclosure components have separate export modes. With OpenSCAD installed
 python cad/export_parts.py
 ```
 
-This creates six mesh exports in `cad/stl/`: body, cover, tray, diffuser, retainer and button. The script uses the SCAD source's existing print orientations and sets a 96-segment curve resolution.
+This creates six mesh exports in `cad/stl/`: body, cover, tray, diffuser, retainer and button. The individual parts were exported at `$fn=24` for a fast, printable result. Curved surfaces are therefore coarser than the OpenSCAD source would produce at higher settings. Re-export with `$fn=96` for smoother geometry.
 
 To make STEP files from those meshes, open `cad/convert_stl_to_step.FCMacro` in FreeCAD and execute the macro. It attempts to create one faceted STEP solid per STL in `cad/step/`. STL-derived STEP geometry is faceted and is not a native editable parametric model. Inspect the exports in FreeCAD before treating them as manufacturing-ready. The source includes placeholder dimensions tagged `[MEASURE]`, so confirm actual component measurements before printing.
 
